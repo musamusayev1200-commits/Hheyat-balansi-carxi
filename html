@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musa Musayev | Strateji Analiz</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .main-card {
+            background: white;
+            width: 100%;
+            max-width: 850px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .chart-box {
+            position: relative;
+            margin: 0 auto 40px auto;
+            height: 400px;
+            width: 400px;
+        }
+
+        .slogan {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 40px 0;
+            padding: 20px;
+            border-top: 2px solid #eee;
+            border-bottom: 2px solid #eee;
+        }
+
+        .disney-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            text-align: left;
+            transition: transform 0.3s;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .dreamer { background: #8e44ad; }
+        .realist { background: #2980b9; }
+        .critic { background: #c0392b; }
+
+        .card h3 { margin-top: 0; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px; }
+
+        footer {
+            margin-top: 50px;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <h1>Həyat Balansı Analizi</h1>
+
+        <div class="chart-box">
+            <canvas id="lifeWheel"></canvas>
+        </div>
+
+        <div class="slogan">
+            "Həyat mənasızdır, əsas özünə fokuslan." <br>
+            <span style="font-size: 0.7em; color: #7f8c8d;">— Marcus Aurelius</span>
+        </div>
+
+        <div class="disney-section">
+            <div class="card dreamer">
+                <h3>Xəyalpərəst</h3>
+                <p>Mükəmməl bir karyera və 10/10-luq şəxsi inkişaf! Limitləri aşmaq, intellektual zirvəyə çatmaq və sahənin ən yaxşısı olmaq.</p>
+            </div>
+
+            <div class="card realist">
+                <h3>Realist</h3>
+                <p>İnkişaf (10), Sağlamlıq (9) və Ailə (8) dayaqları möhkəmdir. Enerji hazırda hədəflərə və peşəkar yüksəlişə yönəldilib.</p>
+            </div>
+
+            <div class="card critic">
+                <h3>Tənqidçi</h3>
+                <p>Emosional sahələr (Sevgi: 0) tamamilə dayandırılıb. Robot kimi hədəfə fokuslanmaq uğura aparsa da, sosial izolasiya riskini nəzərdə saxla.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Musayev Musanın Həyat Balansı Qrafiki</p>
+        <p>© 2026 | Əlaqə: <a href="mailto:musayevmusa1200@gmail.com" style="color: #3498db; text-decoration: none;">musayevmusa1200@gmail.com</a></p>
+    </footer>
+
+    <script>
+        const ctx = document.getElementById('lifeWheel').getContext('2d');
+        
+        // Yenilənmiş ballar: Karyera: 7, Maliyyə: 7.8, Sağlamlıq: 9, Ailə: 8, İnkişaf: 10, Əyləncə: 7, Sevgi: 0, Mühit: 7
+        const dataValues = [7, 7.8, 9, 8, 10, 7, 0, 7];
+        const labels = ["Karyera", "Maliyyə", "Sağlamlıq", "Ailə", "İnkişaf", "Əyləncə", "Sevgi", "Mühit"];
+
+        new Chart(ctx, {
+            type: 'polarArea',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: dataValues,
+                    backgroundColor: [
+                        '#2ecc71', '#3498db', '#9b59b6', '#f1c40f', 
+                        '#34495e', '#e67e22', '#e74c3c', '#95a5a6'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        suggestedMin: 0,
+                        suggestedMax: 10,
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
